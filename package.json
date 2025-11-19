@@ -1,0 +1,23 @@
+{
+  "name": "caps-look-backend",
+  "version": "1.0.0",
+  "description": "Backend para loja online Caps Look - Periféricos de Computador",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "nodemon app.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "redis": "^4.6.8",
+    "winston": "^3.10.0",
+    "cors": "^2.8.5",
+    "helmet": "^7.0.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1"
+  },
+  "keywords": ["backend", "nodejs", "redis", "caps-look"],
+  "author": "",
+  "license": "ISC"
+}
