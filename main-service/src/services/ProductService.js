@@ -30,6 +30,19 @@ class ProductService {
     // Simulate update
     return { id, ...updates };
   }
+
+  async createProduct(productData) {
+    console.log('Product created (cache disabled)');
+    // Simulate creation
+    const newProduct = new Product(Date.now(), productData.name, productData.description, productData.price, productData.category, productData.stock);
+    return newProduct;
+  }
+
+  async deleteProduct(id) {
+    console.log(`Product ${id} deleted (cache disabled)`);
+    // Simulate deletion
+    return { id, deleted: true };
+  }
 }
 
 module.exports = new ProductService();

@@ -24,6 +24,24 @@ const logger = winston.createLogger({
   ],
 });
 
+// Configurar Sequelize
+const sequelize = new Sequelize(
+  process.env.DB_NAME || 'caps_look_db',
+  process.env.DB_USER || 'root',
+  process.env.DB_PASSWORD || 'password',
+  {
+    host: process.env.DB_HOST || 'localhost',
+    port: process.env.DB_PORT || 3306,
+    dialect: 'mysql',
+    logging: (msg) => logger.info(msg),
+  }
+);
+
+// Testar conexão com DB
+sequelize.authenticate()
+  .then(() => logger.info('Database connection established successfully.'))
+  .catch((err) => logger.error('Unable to connect to the database:', err));
+
 const app = express();
 
 // Middlewares

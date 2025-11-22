@@ -14,3 +14,10 @@
 - [x] Create nginx.conf for reverse proxy
 - [x] Test the setup with docker-compose up and verify functionality (Redis disabled due to connection issues)
 - [x] Test API endpoints manually
+- [ ] Add MySQL database service to docker-compose.yml
+- [ ] Install Sequelize ORM and mysql2 driver in package.json
+- [ ] Configure Sequelize connection in app.js
+- [ ] Update Product.js, Order.js, User.js models to use Sequelize
+- [ ] Update ProductService and OrderService to integrate with MySQL DB (cache-aside with Redis)
+- [ ] Test database connection and run migrations
+- [ ] Connect DBeaver to MySQL on localhost:3306

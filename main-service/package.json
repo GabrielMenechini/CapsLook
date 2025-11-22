@@ -12,7 +12,9 @@
     "redis": "^4.6.8",
     "winston": "^3.10.0",
     "cors": "^2.8.5",
-    "helmet": "^7.0.0"
+    "helmet": "^7.0.0",
+    "sequelize": "^6.35.0",
+    "mysql2": "^3.6.5"
   },
   "devDependencies": {
     "nodemon": "^3.0.1"
