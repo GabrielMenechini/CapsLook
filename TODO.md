@@ -1,23 +1,2 @@
-# TODO List for Caps Look Backend
-
-- [x] Create package.json with dependencies (express, redis, winston, etc.)
-- [x] Create app.js as main entry point
-- [x] Create src/ directory structure (controllers/, services/, models/, utils/)
-- [x] Implement models/DTOs for Product, Order, User
-- [x] Implement ProductService with Redis cache-aside, TTL, invalidation
-- [x] Implement OrderService with Redis Pub/Sub for events
-- [x] Implement controllers: ProductController, OrderController, UserController
-- [x] Add logging middleware with Winston
-- [x] Add error handling middleware
-- [x] Create Dockerfile for the app
-- [x] Create docker-compose.yml with app, redis, nginx services
-- [x] Create nginx.conf for reverse proxy
-- [x] Test the setup with docker-compose up and verify functionality (Redis disabled due to connection issues)
-- [x] Test API endpoints manually
-- [ ] Add MySQL database service to docker-compose.yml
-- [ ] Install Sequelize ORM and mysql2 driver in package.json
-- [ ] Configure Sequelize connection in app.js
-- [ ] Update Product.js, Order.js, User.js models to use Sequelize
-- [ ] Update ProductService and OrderService to integrate with MySQL DB (cache-aside with Redis)
-- [ ] Test database connection and run migrations
-- [ ] Connect DBeaver to MySQL on localhost:3306
+- [x] Atualizar userController.js para usar o modelo Sequelize User do banco de dados
+- [x] Verificar se o productController já está usando o banco corretamente

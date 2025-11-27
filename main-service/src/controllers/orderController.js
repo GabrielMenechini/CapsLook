@@ -37,4 +37,25 @@ router.post('/', async (req, res, next) => {
   }
 });
 
+// PUT /api/orders/:id - update order by id
+router.put('/:id', async (req, res, next) => {
+  try {
+    const updates = req.body;
+    const updatedOrder = await orderService.updateOrder(req.params.id, updates);
+    res.json(updatedOrder);
+  } catch (error) {
+    next(error);
+  }
+});
+
+// DELETE /api/orders/:id - delete order by id
+router.delete('/:id', async (req, res, next) => {
+  try {
+    const result = await orderService.deleteOrder(req.params.id);
+    res.json(result);
+  } catch (error) {
+    next(error);
+  }
+});
+
 module.exports = router;

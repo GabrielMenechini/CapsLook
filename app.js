@@ -7,6 +7,7 @@ const winston = require('winston');
 const productRoutes = require('./src/controllers/productController');
 const orderRoutes = require('./src/controllers/orderController');
 const userRoutes = require('./src/controllers/userController');
+const authRoutes = require('./src/controllers/authController');
 
 // Configurar logger
 const logger = winston.createLogger({
@@ -24,18 +25,7 @@ const logger = winston.createLogger({
   ],
 });
 
-// Configurar Sequelize
-const sequelize = new Sequelize(
-  process.env.DB_NAME || 'caps_look_db',
-  process.env.DB_USER || 'root',
-  process.env.DB_PASSWORD || 'password',
-  {
-    host: process.env.DB_HOST || 'localhost',
-    port: process.env.DB_PORT || 3306,
-    dialect: 'mysql',
-    logging: (msg) => logger.info(msg),
-  }
-);
+const sequelize = require('./src/config/database');
 
 // Testar conexão com DB
 sequelize.authenticate()
@@ -62,6 +52,7 @@ app.use((req, res, next) => {
 app.use('/api/products', productRoutes);
 app.use('/api/orders', orderRoutes);
 app.use('/api/users', userRoutes);
+app.use('/api/auth', authRoutes);
 
 // Middleware de tratamento de erros
 app.use((err, req, res, next) => {
@@ -69,7 +60,7 @@ app.use((err, req, res, next) => {
   res.status(500).json({ error: 'Internal Server Error' });
 });
 
-const PORT = process.env.PORT || 3000;
+const PORT = process.env.PORT || 3001;
 app.listen(PORT, () => {
   logger.info(`Server running on port ${PORT}`);
 });

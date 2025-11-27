@@ -1,12 +1,33 @@
-class Product {
-  constructor(id, name, description, price, category, stock) {
-    this.id = id;
-    this.name = name;
-    this.description = description;
-    this.price = price;
-    this.category = category;
-    this.stock = stock;
-  }
-}
+const { DataTypes } = require('sequelize');
+const sequelize = require('../config/database');
+
+const Product = sequelize.define('Product', {
+  id: {
+    type: DataTypes.INTEGER,
+    primaryKey: true,
+    autoIncrement: true,
+  },
+  name: {
+    type: DataTypes.STRING(100),
+    allowNull: false,
+  },
+  description: {
+    type: DataTypes.TEXT,
+  },
+  price: {
+    type: DataTypes.DECIMAL(10, 2),
+    allowNull: false,
+  },
+  category: {
+    type: DataTypes.STRING(50),
+  },
+  stock: {
+    type: DataTypes.INTEGER,
+    defaultValue: 0,
+  },
+}, {
+  tableName: 'products',
+  timestamps: true,
+});
 
 module.exports = Product;

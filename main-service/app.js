@@ -3,10 +3,12 @@ const cors = require('cors');
 const helmet = require('helmet');
 const winston = require('winston');
 
+const sequelize = require('./src/config/database');
 // Importar rotas
 const productRoutes = require('./src/controllers/productController');
 const orderRoutes = require('./src/controllers/orderController');
 const userRoutes = require('./src/controllers/userController');
+const authRoutes = require('./src/controllers/authController');
 
 // Configurar logger
 const logger = winston.createLogger({
@@ -44,16 +46,22 @@ app.use((req, res, next) => {
 app.use('/products', productRoutes);
 app.use('/orders', orderRoutes);
 app.use('/users', userRoutes);
+app.use('/api/auth', authRoutes);
 
 // Middleware de tratamento de erros
 app.use((err, req, res, next) => {
-  logger.error('Error occurred', err);
-  res.status(500).json({ error: 'Internal Server Error' });
+  logger.error('Error occurred', { message: err.message, stack: err.stack });
+  res.status(500).json({ error: err.message });
 });
 
 const PORT = process.env.PORT || 3000;
-app.listen(PORT, () => {
-  logger.info(`Main service running on port ${PORT}`);
+
+sequelize.sync().then(() => {
+  app.listen(PORT, () => {
+    logger.info(`Main service running on port ${PORT}`);
+  });
+}).catch(err => {
+  logger.error('Unable to sync database:', err);
 });
 
 // Inicializar subscriber para eventos

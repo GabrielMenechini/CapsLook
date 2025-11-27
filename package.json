@@ -8,16 +8,25 @@
     "dev": "nodemon app.js"
   },
   "dependencies": {
+    "bcrypt": "^6.0.0",
+    "cors": "^2.8.5",
     "express": "^4.18.2",
+    "helmet": "^7.0.0",
+    "jsonwebtoken": "^9.0.2",
     "redis": "^4.6.8",
     "winston": "^3.10.0",
-    "cors": "^2.8.5",
-    "helmet": "^7.0.0"
+    "sequelize": "^6.32.1",
+    "mysql2": "^3.6.0"
   },
   "devDependencies": {
     "nodemon": "^3.0.1"
   },
-  "keywords": ["backend", "nodejs", "redis", "caps-look"],
+  "keywords": [
+    "backend",
+    "nodejs",
+    "redis",
+    "caps-look"
+  ],
   "author": "",
   "license": "ISC"
 }
